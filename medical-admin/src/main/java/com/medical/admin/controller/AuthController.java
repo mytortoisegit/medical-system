@@ -73,4 +73,10 @@ public class AuthController extends BaseController {
         userService.updatePassword(userId, oldPassword, newPassword);
         return R.ok("密码修改成功，请重新登录");
     }
+
+    @GetMapping("/doctor/info")
+    public R<Void> getDoctorInfo(){
+
+        return R.ok();
+    }
 }

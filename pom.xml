@@ -47,6 +47,10 @@
         <lombok.version>1.18.30</lombok.version>
         <!-- EasyExcel -->
         <easyexcel.version>3.3.2</easyexcel.version>
+        <!-- Apache POI（与 EasyExcel 3.3.2 内置版本对齐） -->
+        <poi.version>4.1.2</poi.version>
+        <!-- BouncyCastle -->
+        <bcprov.version>1.80</bcprov.version>
     </properties>
 
     <dependencyManagement>
@@ -94,10 +98,10 @@
                 <version>${mybatis-plus.version}</version>
             </dependency>
 
-            <!-- MySQL -->
+            <!-- MySQL（8.0.33+ 新坐标 com.mysql:mysql-connector-j） -->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
                 <version>${mysql.version}</version>
             </dependency>
 
@@ -155,6 +159,20 @@
                 <groupId>com.github.whvcse</groupId>
                 <artifactId>easy-captcha</artifactId>
                 <version>1.6.2</version>
+            </dependency>
+
+            <!-- Apache POI（统一版本，避免与EasyExcel冲突） -->
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+
+            <!-- BouncyCastle -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk18on</artifactId>
+                <version>${bcprov.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

@@ -29,6 +29,7 @@ public class MedicineController extends BaseController {
 
     @GetMapping("/page")
     @Operation(summary = "分页查询药品列表")
+    @PreAuthorize("hasAnyRole('admin', 'user')")
     public R<PageResult<Medicine>> page(@Valid MedicineQueryDTO queryDTO) {
         Page<Medicine> page = medicineService.pageQuery(queryDTO);
         return R.ok(PageResult.of(page));
